@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Margaret — Care Simulation Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>Care Simulation: Speaking with Margaret</h1>
+          <p class="subtitle">
+            Fictional 82-year-old resident • Mild memory loss • Reluctant to shower
+          </p>
+        </div>
+        <div class="controls">
+          <button id="endSessionBtn" class="btn secondary">End &amp; Get Feedback</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+      </header>
+
+      <section id="safetyBanner" class="banner hidden" role="alert">
+        <strong>Simulation Paused — Trainer Support Recommended:</strong>
+        <span>
+          It sounds like you may be feeling distressed. Please step away from the simulation and speak with your clinical trainer or instructor.
+        </span>
+      </section>
+
+      <section class="status-bar">
+        <span>Trust: <strong id="trustVal">50</strong>/100</span>
+        <span>Tone Detected: <strong id="toneVal">Neutral</strong></span>
+        <span>Voice Engine: <strong id="voiceStatus">Web Speech API</strong></span>
+      </section>
+
+      <section id="transcript" class="transcript" aria-live="polite"></section>
+
+      <section class="composer">
+        <button id="micBtn" class="btn primary">Hold or Click to Speak</button>
+        <input
+          id="textInput"
+          type="text"
+          placeholder="Or type what you want to say (for testing without a mic)..."
+          aria-label="Message input"
+        />
+        <button id="sendBtn" class="btn secondary">Send</button>
+      </section>
+
+      <section id="feedbackCard" class="feedback hidden">
+        <h2>Session Feedback: Communication, Consent &amp; Dignity</h2>
+        <div id="feedbackBody"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
